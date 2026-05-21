@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Math App</title>
+</head>
+<body>
+
+  <h2>Math Calculator</h2>
+
+  <input id="input1" type="number" placeholder="Enter first number">
+  <input id="operation" type="text" placeholder="Enter operation (+, -, *, /)">
+  <input id="input2" type="number" placeholder="Enter second number">
+
+  <button onclick="calculate()">Submit</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    async function calculate() {
+      const input1 = document.getElementById("input1").value;
+      const input2 = document.getElementById("input2").value;
+      const operation = document.getElementById("operation").value;
+
+      console.log("Operation sent:", operation);  // debug
+
+      const response = await fetch("http://127.0.0.1:8000/calculate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          input1: parseInt(input1),
+          input2: parseInt(input2),
+          operation: operation
+        })
+      });
+
+      const data = await response.json();
+
+      document.getElementById("result").innerText =
+        "Result: " + data.result + " (" + data.status + ")";
+    }
+  </script>
+
+</body>
+</html>
